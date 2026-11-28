@@ -220,3 +220,9 @@ git config --global sendemail.from Kenji.Mouri@outlook.com
 ```
 EDITOR=nano git send-email -to musl@lists.openwall.com -1
 ```
+
+## 以单行方式查看历史 commits
+
+```
+git --no-pager log --oneline
+```
