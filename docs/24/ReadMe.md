@@ -497,9 +497,12 @@ EXTERN_C HRESULT WINAPI MileSetWindowSystemBackdropTypeAttribute(
   - Isolate dynamic API resolution (`::GetModuleHandleW` and
     `::GetProcAddress`) in small, single-purpose static-cached helpers, and
     document the exact OS version or contract that motivates a fallback path.
-- Treat SAL annotations and parameter declarations as verifiable contracts,
-  not decorative metadata. Check `_In_opt_` and `_Out_opt_` pointers before
-  dereferencing, establish deterministic outputs as specified by `_Out_`
-  annotations, use `Type const&` and `Type&` consistently for C++ references,
-  and keep unused parameter names intact with `UNREFERENCED_PARAMETER` so
-  interface signatures remain self-documenting in both headers and definitions.
+- Read parameter annotations and reference styles together as human-facing
+  intent markers. Concise SAL tags on C types (`_In_`, `_Out_`, `_Inout_`, and
+  their `_opt_` variants; mirrored as empty `_Mo_*` directional macros in
+  portable `Mile.Mobility` code) exist primarily so a reader scanning a
+  signature immediately sees direction and nullability, playing the same role
+  for C parameters that `Type const&` and `Type&` play for C++ references. In
+  Windows-targeted projects, use standard Windows types, SAL tags, and
+  `UNREFERENCED_PARAMETER` directly, preferring concise directional forms over
+  verbose static-analysis expressions that clutter the declaration.
