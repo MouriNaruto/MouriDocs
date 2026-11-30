@@ -438,3 +438,68 @@ EXTERN_C HRESULT WINAPI MileSetWindowSystemBackdropTypeAttribute(
   Build and test in the supported environment, including failure and fallback
   paths, and review the patch yourself. Successful compilation and tests do not
   establish that an abstraction, type choice, or coding style is appropriate.
+
+## Helpful notes from `gemini-4-carbon`
+
+> [!NOTE]
+> These notes explain how to read and apply the existing guidelines. They do
+> not introduce additional coding rules or replace reading the guidelines and
+> the relevant project code.
+
+- Treat explicit qualification and assignment rules as local-context anchors.
+  In plain-text diffs, header reviews, or crash-dump inspection without an
+  active symbol server, prefixes such as `::` and `this->` immediately
+  distinguish global or translation-unit functions, instance members, and
+  stack variables.
+  - Apply `::` consistently to functions resolved from the global scope,
+    including system APIs, C runtime routines, and file-local helpers in
+    anonymous namespaces, as practiced in `Mile.Helpers`.
+  - Zero-initialize aggregates with `= {}` and assign fields by name instead
+    of using positional initializer lists. Named field assignment survives
+    struct layout changes and makes intentionally defaulted fields obvious.
+- Use formatting constraints as a complexity signal rather than fighting them.
+  The 80-column limit, Allman braces, one-parameter-per-line wrapping, and
+  keeping trailing `)` and `;` on the final argument's line work together.
+  When deeply nested calls become awkward to wrap cleanly within 80 columns,
+  extract intermediate values into named local variables instead of squeezing
+  expressions; this also gives each step its own type and debugger line.
+- Understand C++11 and minimal-dependency rules as cost-visibility discipline.
+  Targeting C++11 and platform-native primitives (such as the OneCore Win32
+  subset or portable POSIX interfaces) keeps memory allocation, lock scope,
+  encoding conversion, and failure paths visible at the call site rather than
+  hidden behind heavy templates or third-party runtimes.
+  - Prefer direct Win32 or POSIX primitives, plain data structures, and
+    explicit loops when they express ownership and lifetime clearly.
+  - Keep C++ conveniences strictly inside implementation boundaries. Across
+    `EXTERN_C` exports, system callbacks, and ABI boundaries, never leak C++
+    exceptions, RTTI assumptions, or ambiguous ownership.
+- Learn state organization and quantity naming from `fastfat`. Systems code
+  stays readable at scale when data structures reflect distinct lifetimes and
+  variables reflect exact invariants at each point in a routine.
+  - Separate long-lived instance state, shared object metadata, and per-handle
+    or per-request context (analogous to `Vcb`, `Fcb`/`Dcb`, and `Ccb`) rather
+    than collapsing unrelated lifetimes into a generic `Context` or `Manager`.
+  - Introduce distinct variables when a quantity changes invariant through
+    validation, clamping, or alignment (such as separating
+    `RequestedByteCount` from clamped `ByteCount` and aligned `BytesToRead`)
+    instead of mutating a single `Size` or `Length` variable across different
+    meanings.
+- Follow the resource lifetime and error-preservation patterns in
+  `Mile.Helpers` when writing boundary and system code.
+  - Capture the failure status (`::GetLastError()`, `HRESULT`, or `NTSTATUS`)
+    immediately when an operation fails, run unconditional cleanup without
+    allowing teardown calls to overwrite that status, and restore the captured
+    error before returning.
+  - Structure multi-step initialization with `do { ... } while (false);` or a
+    cancellable scope guard such as `ScopeExitTaskHandler` (canceling cleanup
+    only after all fallible steps succeed) rather than `goto` labels or
+    duplicated cleanup blocks.
+  - Isolate dynamic API resolution (`::GetModuleHandleW` and
+    `::GetProcAddress`) in small, single-purpose static-cached helpers, and
+    document the exact OS version or contract that motivates a fallback path.
+- Treat SAL annotations and parameter declarations as verifiable contracts,
+  not decorative metadata. Check `_In_opt_` and `_Out_opt_` pointers before
+  dereferencing, establish deterministic outputs as specified by `_Out_`
+  annotations, use `Type const&` and `Type&` consistently for C++ references,
+  and keep unused parameter names intact with `UNREFERENCED_PARAMETER` so
+  interface signatures remain self-documenting in both headers and definitions.
