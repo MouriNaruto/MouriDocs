@@ -100,7 +100,7 @@ Note: Please use ILSpy to open these .NET Assemblies to get the definitions.
   - Windows 11, version 25H2 also has the same base.
   - Windows 11, version 26H2 also has the same base.
 - [Windows 11, version 26H1](References/Microsoft.HyperV.Schema_28000.dll)
-- [Windows 11 Experimental (Future Platforms)](References/Microsoft.HyperV.Schema_29641.dll)
+- [Windows 11 Experimental (Future Platforms)](References/Microsoft.HyperV.Schema_29716.dll)
 
 ## Host Compute System API JSON Configuration Samples
 
