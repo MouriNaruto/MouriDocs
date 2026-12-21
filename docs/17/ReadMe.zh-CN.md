@@ -91,6 +91,8 @@
 
 ## Windows SDK (Software Development Kit)
 
+- 版本: 28000.3502
+  - 链接: https://download.microsoft.com/download/101bdf1e-c4f6-4bd4-ad2e-3ca89096efee/28000.3502.261110-1644.br_release_svc_im_WindowsSDK.iso
 - 版本: 28000.3231
   - 链接: https://download.microsoft.com/download/1212c40d-4d67-46b9-a835-3dd8e9bbfcc4/28000.3231.261009-2239.br_release_svc_prod1_WindowsSDK.iso
 - 版本: 28000.2957
