@@ -71,6 +71,16 @@ git remote add upstream https://github.com/openssl/openssl.git
 git fetch --prune --tags --all
 ```
 
+## 从 GitHub 获取特定 PR 或者特定 commit 的 patch 或 diff 文件
+
+```
+https://github.com/OWNER/REPO/pull/PR_ID.patch
+https://github.com/OWNER/REPO/pull/PR_ID.diff
+
+https://github.com/OWNER/REPO/commit/COMMIT_SHA.patch
+https://github.com/OWNER/REPO/commit/COMMIT_SHA.diff
+```
+
 ## 仅合并特定 commit 的内容
 
 ```
