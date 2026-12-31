@@ -1,5 +1,20 @@
 ﻿# MD10: Archived list for things I currently working on
 
+## December 2026
+
+#### NanaZip 6.x
+
+Status: Working In Progress
+
+Currently, NanaZip has a brand new official website. NanaZip supports several
+new formats including littlefs v1/v2 support, also support for extracting
+compressed files from the .NET Single File Application bundles.
+
+Originally, I think we should use more algorithm implementations from Windows
+APIs, which is "As Microsoft As Possible" a.k.a. AMAP strategy which mentioned
+by me. AMAP strategy can help me to reduce the attack surface and the binary
+size. But it's not suitable for current project due to the maintenance costs.
+
 ## February 2026
 
 #### NanaZip 6.x
